@@ -13,10 +13,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Transform playerModel;
     [SerializeField] CameraRotation cameraRotation;
 
+    PlayerShooting playerShooting;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         if (!cameraTransform) cameraTransform = Camera.main.transform;
+        playerShooting = GetComponent<PlayerShooting>();
     }
 
     void Update()
@@ -27,6 +30,7 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         Move();
+        ProcessShooting();
     }
 
     void Move()
@@ -36,13 +40,21 @@ public class PlayerController : MonoBehaviour
         right.Normalize();
 
         Vector3 horizontalVelocity = right * (horizontalInput * playerSpeed);
-        rb.linearVelocity = new Vector3(rb.linearVelocity.x, rb.linearVelocity.y, horizontalVelocity.z);
+        rb.linearVelocity = new Vector3(horizontalVelocity.x, rb.linearVelocity.y, horizontalVelocity.z);
 
         if (horizontalInput != 0)
         {
             Vector3 playerFacingDirection = right * Mathf.Sign(horizontalInput);
             Quaternion target = Quaternion.LookRotation(playerFacingDirection);
             playerModel.rotation = Quaternion.Slerp(playerModel.rotation, target, rotationSpeed * Time.deltaTime);
+        }
+    }
+
+    private void ProcessShooting()
+    {
+        if (SOManagerInput.WasPressed("Interact"))
+        {
+            playerShooting.Shoot();
         }
     }
 }
