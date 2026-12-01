@@ -3,27 +3,32 @@ using UnityEngine;
 public class PlayerShooting : MonoBehaviour
 {
     [Header("Ammo Settings")]
-    [SerializeField] private int currentAmmo = 10;
-    [SerializeField] private int maxAmmo = 10;
-    [SerializeField] private bool infiniteAmmo = false;
+    [SerializeField] int currentAmmo = 10;
+    [SerializeField] int maxAmmo = 10;
+    [SerializeField] bool infiniteAmmo = false;
 
     [Header("Shooting settings")]
-    [SerializeField] private float bulletSpeed = 20f;
-    [SerializeField] private float fireRate = 0.25f;
-    [SerializeField] private int bulletDamage = 1;
+    [SerializeField] float bulletSpeed = 20f;
+    [SerializeField] float fireRate = 0.25f;
+    [SerializeField] int bulletDamage = 1;
 
-    private Transform bulletSpawnPoint;
-    private ObjectPool bulletPool;
+    [SerializeField] Transform bulletSpawnPoint;
+    ObjectPool bulletPool;
+    [SerializeField] Transform playerModel;
+    [SerializeField] CharacterAnimation characterAnimation;
 
-    private float lastShotTime = 0f;
+    float lastShotTime = 0f;
 
-    // [SerializeField] private AudioClip shootAudioClip;
+    // [SerializeField] AudioClip shootAudioClip;
     // AudioSource audioSource;
 
     void Start()
     {
         bulletPool = GetComponent<ObjectPool>();
-        bulletSpawnPoint = transform.Find("ShootPoint");
+
+        if (!bulletPool) Debug.LogError("PlayerShooting: ObjectPool not found", this);
+        if (!bulletSpawnPoint) Debug.LogError("PlayerShooting: ShootPoint not found", this);
+        if (!characterAnimation) characterAnimation = GetComponentInChildren<CharacterAnimation>();
         // audioSource = GetComponent<AudioSource>();
     }
 
@@ -38,30 +43,54 @@ public class PlayerShooting : MonoBehaviour
     }
 
     /// <summary>
-    /// Shoot a bullet from the object pool and apply
+    /// Requests a shot: validates, spends ammo and starts the animation
     /// </summary>
     public void Shoot()
     {
-        if (CanShoot())
+        if (!bulletPool || !bulletSpawnPoint) return;
+
+        if (!CanShoot())
         {
-            // Updates time since last shot
-            lastShotTime = Time.time;
-
-            // Reduces the ammo
-            if (!infiniteAmmo) currentAmmo--;
-
-            // Gets a bullet from the bullet pool and locates the bullet spawn position and rotation
-            GameObject bullet = bulletPool.GetObjectFromPool();
-            bullet.transform.position = bulletSpawnPoint.position;
-            bullet.transform.rotation = bulletSpawnPoint.rotation;
-
-            // Set the bullet's speed and movement
-            Rigidbody bulletRigidbody = bullet.GetComponent<Rigidbody>();
-            bulletRigidbody.linearVelocity = bulletSpawnPoint.forward * bulletSpeed;
-
-            // Plays shooting sound
-            // audioSource.Stop();
-            // audioSource.PlayOneShot(shootAudioClip);
+            Debug.Log($"Can't shoot. Ammo: {currentAmmo}");
+            return;
         }
+
+        // Updates time since last shot (also blocks spam while the animation plays)
+        lastShotTime = Time.time;
+
+        // Reduces the ammo
+        if (!infiniteAmmo) currentAmmo--;
+
+        characterAnimation.PlayShoot();
+        Invoke(nameof(SpawnBullet), 0.25f);
+    }
+
+    /// <summary>
+    /// Creates the bullet. Called by the Animation Event in the Shoot/Attack clip
+    /// </summary>
+    public void SpawnBullet()
+    {
+        // Direction the player is facing (falls back to the spawn point if no model is assigned)
+        Transform facing = playerModel ? playerModel : bulletSpawnPoint;
+        Vector3 shootDirection = facing.forward;
+
+        // Gets a bullet from the bullet pool and locates the bullet spawn position and rotation
+        GameObject bullet = bulletPool.GetObjectFromPool();
+        if (!bullet)
+        {
+            Debug.LogWarning("Pool returned null bullet");
+            return;
+        }
+        bullet.transform.position = bulletSpawnPoint.position;
+        bullet.transform.rotation = Quaternion.LookRotation(shootDirection);
+        bullet.SetActive(true);
+
+        // Set the bullet's speed and movement
+        Rigidbody bulletRigidbody = bullet.GetComponent<Rigidbody>();
+        bulletRigidbody.linearVelocity = shootDirection * bulletSpeed;
+
+        // Plays shooting sound
+        // audioSource.Stop();
+        // audioSource.PlayOneShot(shootAudioClip);
     }
 }

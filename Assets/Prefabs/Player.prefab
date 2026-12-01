@@ -37,7 +37,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8874454534506155977}
-  - {fileID: 4524977848706676762}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &2593853509525015683
@@ -105,6 +104,7 @@ MonoBehaviour:
   cameraTransform: {fileID: 0}
   playerModel: {fileID: 8874454534506155977}
   cameraRotation: {fileID: 0}
+  characterAnimation: {fileID: 5397941199493253392}
 --- !u!114 &7426834231609422774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167,6 +167,8 @@ MonoBehaviour:
   bulletSpeed: 20
   fireRate: 0.25
   bulletDamage: 1
+  bulletSpawnPoint: {fileID: 4524977848706676762}
+  playerModel: {fileID: 8874454534506155977}
 --- !u!1 &4983646896347308788
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,11 +194,11 @@ Transform:
   m_GameObject: {fileID: 4983646896347308788}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 6.8399997, z: 3.8399982}
+  m_LocalPosition: {x: 0.3067608, y: 6.7590375, z: 5.808485}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5704005335072102386}
+  m_Father: {fileID: 8874454534506155977}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &5850358748446302513
 PrefabInstance:
@@ -348,11 +350,36 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: ffeb108b500b69342b28d6198bd3cd82, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3033388927095779064, guid: 1d369ac37f65b2847886afbde5c64d9c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4524977848706676762}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3033388927095550680, guid: 1d369ac37f65b2847886afbde5c64d9c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5397941199493253392}
   m_SourcePrefab: {fileID: 100100000, guid: 1d369ac37f65b2847886afbde5c64d9c, type: 3}
 --- !u!4 &8874454534506155977 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3033388927095779064, guid: 1d369ac37f65b2847886afbde5c64d9c, type: 3}
   m_PrefabInstance: {fileID: 5850358748446302513}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8874454534506648553 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3033388927095550680, guid: 1d369ac37f65b2847886afbde5c64d9c, type: 3}
+  m_PrefabInstance: {fileID: 5850358748446302513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5397941199493253392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8874454534506648553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 076ab6ec741dd0d4989c722b7805cccc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimation
+  moveThreshold: 0.1
+  dampTime: 0.1

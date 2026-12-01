@@ -1,5 +1,3 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class BulletController : MonoBehaviour
@@ -37,13 +35,17 @@ public class BulletController : MonoBehaviour
     /// <param name="other"></param>
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log("Bullet hit: " + other.name, other);
+
+        // Ignores camera limits
+        if (other.CompareTag("CameraLimit")) return;
+
         // Tries to obtain the collider object's health
         other.TryGetComponent<HealthSystem>(out var health);
 
         switch (other.tag)
         {
-            // If bullet hits a player or an enemy, reduce its health
-            case "Player":
+            // If bullet hits an enemy, reduce its health
             case "Enemy":
                 if (health)
                 {

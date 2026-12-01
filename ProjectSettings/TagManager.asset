@@ -8,6 +8,8 @@ TagManager:
   - Ground
   - CollisionDamage
   - Enemy
+  - CameraLimit
+  - Victory
   layers:
   - Default
   - TransparentFX

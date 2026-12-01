@@ -25,12 +25,16 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         horizontalInput = cameraRotation.IsRotating ? 0f : SOManagerInput.GetVector2("Move").x;
+
+        if (SOManagerInput.WasPressed("Interact") && playerShooting.CanShoot())
+        {
+            playerShooting.Shoot();
+        }
     }
 
     void FixedUpdate()
     {
         Move();
-        ProcessShooting();
     }
 
     void Move()
@@ -47,14 +51,6 @@ public class PlayerController : MonoBehaviour
             Vector3 playerFacingDirection = right * Mathf.Sign(horizontalInput);
             Quaternion target = Quaternion.LookRotation(playerFacingDirection);
             playerModel.rotation = Quaternion.Slerp(playerModel.rotation, target, rotationSpeed * Time.deltaTime);
-        }
-    }
-
-    private void ProcessShooting()
-    {
-        if (SOManagerInput.WasPressed("Interact"))
-        {
-            playerShooting.Shoot();
         }
     }
 }
