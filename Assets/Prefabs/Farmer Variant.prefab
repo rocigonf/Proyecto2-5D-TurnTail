@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6272316088592087148, guid: 87995d2f43a88e047a0db4310f347d61, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: ffeb108b500b69342b28d6198bd3cd82, type: 2}
     - target: {fileID: 6272316088599009160, guid: 87995d2f43a88e047a0db4310f347d61, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.1
@@ -78,6 +82,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6272316088599366568, guid: 87995d2f43a88e047a0db4310f347d61, type: 3}
       insertIndex: -1
       addedObject: {fileID: 648690176530757950}
+    - targetCorrespondingSourceObject: {fileID: 6272316088599366568, guid: 87995d2f43a88e047a0db4310f347d61, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7391429072308441709}
   m_SourcePrefab: {fileID: 100100000, guid: 87995d2f43a88e047a0db4310f347d61, type: 3}
 --- !u!1 &2675025589557518490 stripped
 GameObject:
@@ -100,6 +107,7 @@ MonoBehaviour:
   deathDelay: 1
   invulnerabilityDuration: 1
   blinkInterval: 0.1
+  characterAnimation: {fileID: 7391429072308441709}
   currentHealth: 0
 --- !u!65 &648690176530757950
 BoxCollider:
@@ -120,5 +128,19 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 8.266344, y: 16.905924, z: 5.0632863}
-  m_Center: {x: -0.7669306, y: 8.510339, z: -0.035252348}
+  m_Size: {x: 19.813385, y: 16.905924, z: 5.0632863}
+  m_Center: {x: 1.0609818, y: 8.510339, z: -0.035252273}
+--- !u!114 &7391429072308441709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2675025589557518490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 076ab6ec741dd0d4989c722b7805cccc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimation
+  moveThreshold: 0.1
+  dampTime: 0.1

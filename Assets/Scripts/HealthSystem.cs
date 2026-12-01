@@ -12,6 +12,8 @@ public class HealthSystem : MonoBehaviour
     [SerializeField] private float invulnerabilityDuration = 1f;
     [SerializeField] private float blinkInterval = 0.1f;
 
+    [SerializeField] CharacterAnimation characterAnimation;
+
     // [Header("Audio Settings")]
     // [SerializeField] private AudioClip deathAudioClip;
     // [SerializeField] private AudioClip hitAudioClip;
@@ -28,6 +30,7 @@ public class HealthSystem : MonoBehaviour
     {
         currentHealth = maxHealth;
         renderers = GetComponentsInChildren<Renderer>();
+        if (!characterAnimation) characterAnimation = GetComponentInChildren<CharacterAnimation>();
     }
 
     /// <summary>
@@ -40,10 +43,12 @@ public class HealthSystem : MonoBehaviour
         if (isDead || isInvulnerable) return;
 
         currentHealth = Mathf.Max(currentHealth - amount, 0);
+        characterAnimation.PlayHurt();
 
         if (currentHealth == 0)
         {
             Death();
+            return; // Avoids blinking after dying
         }
 
         // AudioSource.PlayClipAtPoint(hitAudioClip, transform.position);
@@ -74,8 +79,18 @@ public class HealthSystem : MonoBehaviour
         // }
 
         Debug.Log("Entity destroyed");
-        Destroy(gameObject);
-        Invoke(nameof(ReloadScene), deathDelay);
+
+        if (CompareTag("Player"))
+        {
+            // Hides the player and reloads the scene after the delay
+            foreach (var r in renderers) r.enabled = false;
+            Invoke(nameof(ReloadScene), deathDelay);
+        }
+        else
+        {
+            // Enemies and other entities are destroyed when killed
+            Destroy(gameObject);
+        }
     }
 
     /// <summary>

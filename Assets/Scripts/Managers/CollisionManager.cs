@@ -27,14 +27,16 @@ public class CollisionManager : MonoBehaviour
     /// <param name="collision"></param>
     void OnCollisionEnter(Collision collision)
     {
-
         switch (collision.gameObject.tag)
         {
             // If the player collides with walls, enemies or obstacles, it takes damage
             case "Enemy":
             case "CollisionDamage":
-                Debug.Log("Out of bounds collision detected");
                 playerHealth.TakeDamage(collisionDamage);
+                break;
+            case "OutOfBounds":
+                Debug.Log("Out of bounds collision detected");
+                playerHealth.TakeDamage(9999);
                 break;
             default:
                 break;

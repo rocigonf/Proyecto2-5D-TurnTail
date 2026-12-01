@@ -10,6 +10,7 @@ TagManager:
   - Enemy
   - CameraLimit
   - Victory
+  - OutOfBounds
   layers:
   - Default
   - TransparentFX

@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class CameraRotation : MonoBehaviour
 {
-    [SerializeField] Transform target;      // el jugador
+    [SerializeField] Transform target;
+    [SerializeField] Transform center;
     [SerializeField] float rotationSpeed = 360f;
     [SerializeField] float stepAngle = 90f;
 
