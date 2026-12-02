@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "ProyectoFinal25D.slnx"
+    "dotnet.defaultSolution": "Proyecto2-5D.slnx"
 }
