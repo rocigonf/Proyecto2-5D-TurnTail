@@ -21,8 +21,8 @@ public class PlayerShooting : MonoBehaviour
 
     float lastShotTime = 0f;
 
-    // [SerializeField] AudioClip shootAudioClip;
-    // AudioSource audioSource;
+    [SerializeField] AudioClip shootAudioClip;
+    AudioSource audioSource;
 
     void Start()
     {
@@ -31,7 +31,7 @@ public class PlayerShooting : MonoBehaviour
         if (!bulletPool) Debug.LogError("PlayerShooting: ObjectPool not found", this);
         if (!bulletSpawnPoint) Debug.LogError("PlayerShooting: ShootPoint not found", this);
         if (!animatorManager) animatorManager = GetComponentInChildren<AnimatorManager>();
-        // audioSource = GetComponent<AudioSource>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     /// <summary>
@@ -93,8 +93,8 @@ public class PlayerShooting : MonoBehaviour
         bulletRigidbody.linearVelocity = shootDirection * bulletSpeed;
 
         // Plays shooting sound
-        // audioSource.Stop();
-        // audioSource.PlayOneShot(shootAudioClip);
+        audioSource.Stop();
+        audioSource.PlayOneShot(shootAudioClip);
     }
 
 

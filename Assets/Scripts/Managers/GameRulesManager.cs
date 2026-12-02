@@ -3,13 +3,20 @@ using UnityEngine.SceneManagement;
 
 public class GameRulesManager : MonoBehaviour
 {
-    [SerializeField] private float loadDelay = 2f;
-    [SerializeField] private bool loadNextScene = true;
+    [SerializeField] float loadDelay = 2f;
+    [SerializeField] bool loadNextScene = true;
 
     [Header("Effects")]
-    [SerializeField] private ParticleSystem victoryParticles;
+    [SerializeField] ParticleSystem victoryParticles;
+    [SerializeField] AudioClip winAudioClip;
+    AudioSource audioSource;
 
-    private bool reached;
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
+    bool reached;
 
     void Reset()
     {
@@ -22,7 +29,7 @@ public class GameRulesManager : MonoBehaviour
         if (reached || !other.CompareTag("Player")) return;
         reached = true;
 
-        Debug.Log("Level complete!");
+        //Debug.Log("Level complete!");
 
         // Stops the player from moving or shooting
         if (other.TryGetComponent<PlayerController>(out var controller))
@@ -36,13 +43,18 @@ public class GameRulesManager : MonoBehaviour
         var anim = other.GetComponentInChildren<AnimatorManager>();
         if (anim) anim.PlayVictory();
 
+        // Victory SFX
+        audioSource.Stop();
+        audioSource.PlayOneShot(winAudioClip);
+
+        // Victory particles
         PlayParticles(other.transform);
 
         if (loadNextScene)
             Invoke(nameof(LoadNext), loadDelay);
     }
 
-    private void PlayParticles(Transform player)
+    void PlayParticles(Transform player)
     {
         if (!victoryParticles) return;
 
@@ -51,7 +63,7 @@ public class GameRulesManager : MonoBehaviour
         victoryParticles.Play();
     }
 
-    private void LoadNext()
+    void LoadNext()
     {
         int next = SceneManager.GetActiveScene().buildIndex + 1;
 

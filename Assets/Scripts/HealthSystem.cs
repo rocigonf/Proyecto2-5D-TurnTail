@@ -27,11 +27,15 @@ public class HealthSystem : MonoBehaviour
     public int currentHealth;
     private bool isDead;
 
+    [SerializeField] AudioClip hurtAudioClip;
+    AudioSource audioSource;
+
     void Awake()
     {
         currentHealth = maxHealth;
         renderers = GetComponentsInChildren<Renderer>();
         if (!animatorManager) animatorManager = GetComponentInChildren<AnimatorManager>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     /// <summary>
@@ -45,6 +49,8 @@ public class HealthSystem : MonoBehaviour
 
         currentHealth = Mathf.Max(currentHealth - amount, 0);
         animatorManager.PlayHurt();
+        audioSource.Stop();
+        audioSource.PlayOneShot(hurtAudioClip);
 
         if (CompareTag("Player"))
         {

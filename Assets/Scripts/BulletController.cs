@@ -54,7 +54,7 @@ public class BulletController : MonoBehaviour
                 }
                 break;
             // If a bullet hits an obstacle, destroy obstacle
-            case "Obstacle":
+            case "CollisionDamage":
                 // AudioSource.PlayClipAtPoint(destroyAudioClip, other.transform.position);
                 Destroy(other.gameObject);
                 Debug.Log("Obstáculo destruído.");
