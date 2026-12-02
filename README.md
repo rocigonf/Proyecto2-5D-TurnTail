@@ -1,4 +1,4 @@
-# 🥕 [TurnTail]
+# 🥕 TurnTail
 
 > A sneaky pink bunny, a floating cube world and a whole lot of angry farmers.
 
