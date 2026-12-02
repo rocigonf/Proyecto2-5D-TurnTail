@@ -4,23 +4,31 @@ using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour
 {
-    [Header("Menu Panels")]
+    public GameObject gameTitle;
+    public GameObject buttonMenu;
+
+    [Header("Menu Play Game")]
+    public GameObject Play;
+    public Button PlayBtn;
+
+    [Header("Menu Settings")]
     public GameObject Settings;
-    public GameObject Credits;
-
-    [Header("Menu Buttons")]
     public Button SettingsBtn;
-    public Button CreditsBtn;
 
+    [Header("Menu Credits")]
+    public GameObject Credits;
+    public Button CreditsBtn;
 
     void Start()
     {
+        PlayBtn.onClick.AddListener(PlayGame);
         SettingsBtn.onClick.AddListener(OpenSettings);
         CreditsBtn.onClick.AddListener(OpenCredits);
     }
     public void PlayGame()
     {
-        SceneManager.LoadScene("ChooseLevel");
+        Play.SetActive(true);
+        DisableUI();
     }
 
     public void GoToLevel(int level)
@@ -31,14 +39,14 @@ public class MenuManager : MonoBehaviour
 
     public void OpenSettings()
     {
-        Debug.Log("Open settings clicked");
         Settings.SetActive(true);
+        DisableUI();
     }
 
     public void OpenCredits()
     {
-        Debug.Log("Open credits clicked");
         Credits.SetActive(true);
+        DisableUI();
     }
 
     public void GoToMenu()
@@ -50,5 +58,11 @@ public class MenuManager : MonoBehaviour
     {
         Application.Quit();
         //Debug.Log("Game is closing");
+    }
+
+    void DisableUI()
+    {
+        gameTitle.SetActive(false);
+        buttonMenu.SetActive(false);
     }
 }
