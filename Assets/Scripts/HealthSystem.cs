@@ -12,7 +12,7 @@ public class HealthSystem : MonoBehaviour
     [SerializeField] private float invulnerabilityDuration = 1f;
     [SerializeField] private float blinkInterval = 0.1f;
 
-    [SerializeField] CharacterAnimation characterAnimation;
+    [SerializeField] AnimatorManager animatorManager;
 
     // [Header("Audio Settings")]
     // [SerializeField] private AudioClip deathAudioClip;
@@ -21,6 +21,7 @@ public class HealthSystem : MonoBehaviour
     // [Header("Particle Systems")]
     // [SerializeField] private ParticleSystem deathParticleSystem;
 
+    public HUDController hud;
     private Renderer[] renderers;
     private bool isInvulnerable;
     public int currentHealth;
@@ -30,7 +31,7 @@ public class HealthSystem : MonoBehaviour
     {
         currentHealth = maxHealth;
         renderers = GetComponentsInChildren<Renderer>();
-        if (!characterAnimation) characterAnimation = GetComponentInChildren<CharacterAnimation>();
+        if (!animatorManager) animatorManager = GetComponentInChildren<AnimatorManager>();
     }
 
     /// <summary>
@@ -43,7 +44,12 @@ public class HealthSystem : MonoBehaviour
         if (isDead || isInvulnerable) return;
 
         currentHealth = Mathf.Max(currentHealth - amount, 0);
-        characterAnimation.PlayHurt();
+        animatorManager.PlayHurt();
+
+        if (CompareTag("Player"))
+        {
+            hud.TakeDamage();
+        }
 
         if (currentHealth == 0)
         {

@@ -107,7 +107,7 @@ MonoBehaviour:
   deathDelay: 1
   invulnerabilityDuration: 1
   blinkInterval: 0.1
-  characterAnimation: {fileID: 7391429072308441709}
+  animatorManager: {fileID: 7391429072308441709}
   currentHealth: 0
 --- !u!65 &648690176530757950
 BoxCollider:

@@ -104,7 +104,6 @@ MonoBehaviour:
   cameraTransform: {fileID: 0}
   playerModel: {fileID: 8874454534506155977}
   cameraRotation: {fileID: 0}
-  characterAnimation: {fileID: 5397941199493253392}
 --- !u!114 &7426834231609422774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,6 +120,7 @@ MonoBehaviour:
   deathDelay: 1
   invulnerabilityDuration: 1
   blinkInterval: 0.1
+  animatorManager: {fileID: 5397941199493253392}
   currentHealth: 0
 --- !u!114 &1454693868758541055
 MonoBehaviour:
@@ -161,14 +161,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c992224e653cdaa45afdd70cf9c77cea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
-  currentAmmo: 10
-  maxAmmo: 10
+  currentAmmo: 6
+  maxAmmo: 6
   infiniteAmmo: 0
   bulletSpeed: 20
   fireRate: 0.25
   bulletDamage: 1
   bulletSpawnPoint: {fileID: 4524977848706676762}
   playerModel: {fileID: 8874454534506155977}
+  animatorManager: {fileID: 5397941199493253392}
 --- !u!1 &4983646896347308788
 GameObject:
   m_ObjectHideFlags: 0

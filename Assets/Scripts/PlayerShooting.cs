@@ -3,8 +3,8 @@ using UnityEngine;
 public class PlayerShooting : MonoBehaviour
 {
     [Header("Ammo Settings")]
-    [SerializeField] int currentAmmo = 10;
-    [SerializeField] int maxAmmo = 10;
+    [SerializeField] int currentAmmo = 6;
+    [SerializeField] int maxAmmo = 6;
     [SerializeField] bool infiniteAmmo = false;
 
     [Header("Shooting settings")]
@@ -15,7 +15,9 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] Transform bulletSpawnPoint;
     ObjectPool bulletPool;
     [SerializeField] Transform playerModel;
-    [SerializeField] CharacterAnimation characterAnimation;
+    [SerializeField] AnimatorManager animatorManager;
+
+    public HUDController hud;
 
     float lastShotTime = 0f;
 
@@ -28,7 +30,7 @@ public class PlayerShooting : MonoBehaviour
 
         if (!bulletPool) Debug.LogError("PlayerShooting: ObjectPool not found", this);
         if (!bulletSpawnPoint) Debug.LogError("PlayerShooting: ShootPoint not found", this);
-        if (!characterAnimation) characterAnimation = GetComponentInChildren<CharacterAnimation>();
+        if (!animatorManager) animatorManager = GetComponentInChildren<AnimatorManager>();
         // audioSource = GetComponent<AudioSource>();
     }
 
@@ -61,7 +63,8 @@ public class PlayerShooting : MonoBehaviour
         // Reduces the ammo
         if (!infiniteAmmo) currentAmmo--;
 
-        characterAnimation.PlayShoot();
+        animatorManager.PlayShoot();
+        hud.UseBullet();
         Invoke(nameof(SpawnBullet), 0.25f);
     }
 
@@ -92,5 +95,17 @@ public class PlayerShooting : MonoBehaviour
         // Plays shooting sound
         // audioSource.Stop();
         // audioSource.PlayOneShot(shootAudioClip);
+    }
+
+
+    public bool Reload()
+    {
+        if (currentAmmo >= maxAmmo) return false;
+
+        currentAmmo = maxAmmo;
+        hud.Reload();
+        Debug.Log("Reloaded! Ammo: " + currentAmmo);
+
+        return true;
     }
 }
